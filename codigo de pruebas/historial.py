@@ -14,8 +14,8 @@ def crear_historial():
             fecha TEXT)""") ##Creem els components del historial
 
     conexion.commit() ##Confirma tots els canvis fets
-    conexion.close() ##Tanquem la connexió
-##--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------##
+    conexion.close() ##Tanquem la connexio
+##----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 from datetime import datetime ##Per obtenir la data y hora exacta
 
@@ -33,7 +33,7 @@ def guardar_operacion(nombre, operacion, origen, destino):
     conexion.commit()
     conexion.close()
 
-##--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------##
+##----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def leer_historial():
     conexion = sqlite3.connect("historial.db")
@@ -48,7 +48,7 @@ def leer_historial():
 
     return historial
 
-##--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------##
+##----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 import tkinter as tk
 from tkinter import ttk
@@ -58,19 +58,44 @@ def mostrar_historial(master):
     ventana.title("Historial")
     ventana.geometry("1100x400")
 
-    columnas = ("id", "nombre", "operacion",
-                "ruta_origen", "ruta_destino", "fecha")
+    columnas = ("Número", "Nom","Operació","Lloc Origen","Lloc Destinatari","Data")
 
-    tabla = ttk.Treeview(ventana, columns=columnas,
-                        show="headings")
+    tabla = ttk.Treeview(ventana, columns=columnas, show="headings")
 
-    for columna in columnas:
-        tabla.heading(columna, text=columna)
-        tabla.column(columna, width=170)
+    for c in columnas:
+        tabla.heading(c, text=c)
 
     tabla.pack(fill="both", expand=True)
 
     historial = leer_historial()
 
-    for operacion in historial:
-        tabla.insert("", "end", values=operacion)
+    for c in historial:
+        tabla.insert("","end",values=c)
+
+##----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+##Codi de proba
+
+crear_historial()
+
+guardar_operacion(
+    "foto.png",
+    "Comprimir",
+    "C:/Fotos/foto.png",
+    "C:/Archivos/foto.MKI"
+)
+
+guardar_operacion(
+    "texto.MKI",
+    "Descomprimir",
+    "C:/Archivos/texto.MKI",
+    "C:/Documentos/texto.txt"
+)
+
+print(leer_historial())
+
+master = tk.Tk()
+
+mostrar_historial(master)
+
+master.mainloop()
